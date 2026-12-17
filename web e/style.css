@@ -17,8 +17,10 @@
   --heading: var(--black);
   --nav-bg: var(--light-green);
   --nav-text: #1b5e20;
-  --nav-btn-bg: #66bb6a;
-  --nav-btn-hover: #43a047;
+  --nav-btn-bg: var(--yellow);
+  --nav-btn-hover: #e0b83e;
+  --nav-btn-text: var(--black);
+  --footer-text: var(--green);
   --border: var(--yellow);
 }
 
@@ -29,8 +31,10 @@
   --heading: var(--white);
   --nav-bg: #1b5e20;
   --nav-text: var(--white);
-  --nav-btn-bg: var(--green);
-  --nav-btn-hover: #388e3c;
+  --nav-btn-bg: var(--yellow);
+  --nav-btn-hover: #e0b83e;
+  --nav-btn-text: var(--black);
+  --footer-text: var(--yellow);
   --border: var(--yellow);
 }
 
@@ -42,6 +46,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
   margin: 0;
   padding: 0;
   transition: background 0.3s ease, color 0.3s ease;
@@ -55,6 +60,7 @@ h1 {
 
 nav {
   background-color: var(--nav-bg);
+  border-bottom: 3px solid var(--yellow);
   padding: 16px 32px;
   display: flex;
   gap: 28px;
@@ -73,7 +79,7 @@ nav a {
 nav button {
   margin-left: auto;
   background-color: var(--nav-btn-bg);
-  color: var(--white);
+  color: var(--nav-btn-text);
   border: none;
   padding: 10px 20px;
   border-radius: 999px;
@@ -91,7 +97,7 @@ nav a:hover {
 
 nav button:hover {
   background-color: var(--nav-btn-hover);
-  color: var(--white);
+  color: var(--nav-btn-text);
 }
 
 main {
@@ -100,7 +106,9 @@ main {
   padding: 0 24px;
 }
 
-.box {
+/* Content box used on the home page and other pages */
+.box,
+.content-box {
   border: 2px solid var(--border);
   border-radius: 14px;
   padding: 26px;
@@ -132,6 +140,7 @@ button:hover {
 input[type="text"],
 input[type="password"] {
   width: 320px;
+  max-width: 100%;
   padding: 11px 14px;
   border: 2px solid var(--green);
   border-radius: 8px;
@@ -146,7 +155,8 @@ a {
 }
 
 a:hover {
-  color: var(--yellow);
+  color: #1b5e20;
+  text-decoration: underline;
 }
 
 #animalImg {
@@ -175,7 +185,7 @@ a:hover {
 footer {
   text-align: center;
   padding: 30px;
-  color: var(--yellow);
+  color: var(--footer-text);
   font-size: 15px;
   margin-top: 50px;
 }
