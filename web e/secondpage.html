@@ -1,38 +1,60 @@
 <!DOCTYPE html>
+<!-- Student: Maximus 525921 - INFT 1016 Assignment 3 -->
 <html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Australian Animals</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Australian Animals</title>
+  <!-- All pages use the same CSS and JavaScript files -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header: navigation links and theme button -->
+  <header>
     <nav>
-        <a href="index.html">Home</a>
-        <a href="secondpage.html">Australian Animals</a>
-        <a href="thirdpage.html">Study Goals</a>
-        <button onclick="toggleTheme()">Toggle Theme</button>
+      <span class="brand">Eynesbury College <span class="brand-divider">|</span> Adelaide University</span>
+      <a href="index.html">Home</a>
+      <a href="secondpage.html" class="active">Australian Animals</a>
+      <a href="thirdpage.html">Study Goals</a>
+      <button onclick="toggleTheme()">Toggle Theme</button>
     </nav>
+  </header>
 
-    <main>
-        <h1>Australian Animals Gallery</h1>
+  <main>
+    <h1>Australian Animals Gallery</h1>
+    <p>Australia is home to unique marsupials. Use the buttons below to switch between two well-known animals.</p>
 
-        <!-- 默认显示袋鼠，路径匹配你本地文件名 -->
-        <img id="animalImg" src="assets/images.jpg" alt="Kangaroo in Australia">
-
+    <!-- Figure: animal image with caption and photo source -->
+    <figure>
+      <img id="animalImg" src="assets/images.jpg" alt="Kangaroo in Australia">
+      <figcaption>
         <p id="animalText">This is a kangaroo, a marsupial native to Australia.</p>
-        <a id="animalSource" class="source-link" href="https://www.pexels.com/photo/kangaroos-in-captivity-5840754/" target="_blank">
-            Kangaroo - Photo by Kaboompics
-        </a>
+        <a id="animalSource" class="source-link" href="https://www.pexels.com/photo/kangaroos-in-captivity-5840754/" target="_blank" rel="noopener">Kangaroo - Photo by Kaboompics</a>
+      </figcaption>
+    </figure>
 
-        <div style="margin-top: 18px;">
-            <button onclick="showKangaroo()">Kangaroo</button>
-            <button onclick="showKoala()">Koala</button>
-        </div>
-    </main>
+    <!-- Buttons: JavaScript changes the image, text and source link -->
+    <div class="animal-buttons">
+      <button onclick="showKangaroo()">Kangaroo</button>
+      <button onclick="showKoala()">Koala</button>
+    </div>
 
-    <footer id="datetime"></footer>
+    <!-- Article: extra information about the two animals -->
+    <article>
+      <section>
+        <h2>Kangaroo</h2>
+        <p>Kangaroos are large marsupials known for hopping on strong back legs and carrying their young in a pouch.</p>
+      </section>
+      <section>
+        <h2>Koala</h2>
+        <p>Koalas are tree-dwelling marsupials that feed mainly on eucalyptus leaves and sleep for most of the day.</p>
+      </section>
+    </article>
+  </main>
 
-    <script src="script.js"></script>
+  <!-- Footer: JavaScript shows the current date and time here -->
+  <footer id="datetime"></footer>
+  <script src="script.js"></script>
 </body>
 </html>
+
