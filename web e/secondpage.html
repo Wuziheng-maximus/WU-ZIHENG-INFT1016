@@ -3,28 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eynesbury College - Australian Animals</title>
+    <title>Australian Animals - Assignment 3</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Page header and navigation bar -->
-    <header class="header-bar">
-        <h1>Eynesbury College – Information Technology</h1>
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="secondpage.html" class="active">Australian Animals</a>
-            <button id="themeBtn">Dark mode</button>
-        </nav>
-    </header>
+    <!-- Navigation menu: same on all pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="secondpage.html">Australian Animals</a>
+        <button onclick="toggleTheme()">Toggle Theme</button>
+    </nav>
 
-    <main class="container">
-        <div class="heading-line">
-            <h2>Australian Animals</h2>
-        </div>
-        <img id="animalImg" src="assets/kangaroo.jpg" alt="Kangaroo">
+    <main>
+        <h1>Australian Animals</h1>
+
+        <!-- Image element changed by JavaScript -->
+        <img id="animalImg" src="assets/images.jpg" alt="Kangaroo">
+
+        <!-- Caption paragraph changed by JavaScript -->
         <p id="animalText">This is a kangaroo</p>
-        <button id="kangarooBtn">Kangaroo</button>
-        <button id="koalaBtn">Koala</button>
+
+        <button onclick="showKangaroo()">Kangaroo</button>
+        <button onclick="showKoala()">Koala</button>
     </main>
 
     <script src="script.js"></script>
