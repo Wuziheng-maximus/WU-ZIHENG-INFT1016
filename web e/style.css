@@ -15,8 +15,8 @@
   --bg: var(--white);
   --text: var(--black);
   --heading: var(--black);
-  --nav-bg: var(--white);
-  --nav-text: var(--black);
+  --nav-bg: #fef9e7;
+  --nav-text: #1b5e20;
   --nav-btn-bg: var(--yellow);
   --nav-btn-hover: #e0b83e;
   --nav-btn-text: var(--black);
@@ -29,7 +29,7 @@
   --bg: var(--black);
   --text: var(--white);
   --heading: var(--white);
-  --nav-bg: var(--black);
+  --nav-bg: #14261a;
   --nav-text: var(--white);
   --nav-btn-bg: var(--yellow);
   --nav-btn-hover: #e0b83e;
@@ -186,6 +186,10 @@ footer {
   text-align: center;
   padding: 30px;
   color: var(--footer-text);
+  font-size: 15px;
+  margin-top: 50px;
+}
+
   font-size: 15px;
   margin-top: 50px;
 }
