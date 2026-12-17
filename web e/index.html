@@ -1,37 +1,61 @@
 <!DOCTYPE html>
+<!-- Student: Maximus 525921 - INFT 1016 Assignment 3 -->
 <html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Eynesbury College IT</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Eynesbury College IT</title>
+  <!-- All pages use the same CSS and JavaScript files -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header: page heading, navigation links and theme button -->
+  <header>
     <nav>
-        <a href="index.html">Home</a>
-        <a href="secondpage.html">Australian Animals</a>
-        <a href="thirdpage.html">Study Goals</a>
-        <button onclick="toggleTheme()">Toggle Theme</button>
+      <span class="brand">Eynesbury College <span class="brand-divider">|</span> Adelaide University</span>
+      <a href="index.html" class="active">Home</a>
+      <a href="secondpage.html">Australian Animals</a>
+      <a href="thirdpage.html">Study Goals</a>
+      <button onclick="toggleTheme()">Toggle Theme</button>
     </nav>
+  </header>
 
-    <main>
-        <h1>Eynesbury College – Information Technology</h1>
+  <main>
+    <h1>Eynesbury College – Information Technology</h1>
+    <h2 id="greeting">Hello, ...</h2>
 
-        <h2 id="greeting">Hello, ...</h2>
+    <!-- Name input: JavaScript saves the name in localStorage -->
+    <section class="content-box">
+      <p>Enter your name below and press Save. Your name will be saved and kept when you refresh the page.</p>
+      <label for="usernameInput">Your name:</label>
+      <input type="text" id="usernameInput" placeholder="Your name">
+      <button onclick="saveUsername()">Save Name</button>
+    </section>
 
-        <div class="content-box">
-            <p>Enter your name below and press Save. Your name will be saved and kept when you refresh the page.</p>
-            <input type="text" id="usernameInput" placeholder="Your name">
-            <button onclick="saveUsername()">Save Name</button>
-        </div>
+    <!-- Article: main topic of this page, with subsections -->
+    <article>
+      <h2>About This Semester</h2>
+      <p>Information Technology Fundamentals covers how computers work, how data is represented and stored, operating systems, programming languages, and cloud computing and databases.</p>
 
-        <h2>About This Semester</h2>
-        <p>This semester we study Information Technology Fundamentals. We learn HTML for page structure, CSS for styling and layout, and JavaScript for interactive features and data storage.</p>
-        <p>Topics include web page structure, CSS variables for themes, localStorage for data persistence, DOM manipulation and event handling.</p>
-    </main>
+      <section>
+        <h3>Topics in This Subject</h3>
+        <ul>
+          <li>Computer architecture and data representation</li>
+          <li>Memory, storage and operating systems</li>
+          <li>Programming languages, compilers and interpreters</li>
+          <li>Cloud computing and databases</li>
+        </ul>
+      </section>
 
-    <footer id="datetime"></footer>
+      <section>
+        <h3>Web Page Development</h3>
+        <p>The subject also covers building web pages with HTML for structure, CSS for styling and layout, and JavaScript for interactive features and data storage in the browser.</p>
+      </section>
+    </article>
+  </main>
 
-    <script src="script.js"></script>
+  <!-- Footer: JavaScript shows the current date and time here -->
+  <footer id="datetime"></footer>
+  <script src="script.js"></script>
 </body>
 </html>
