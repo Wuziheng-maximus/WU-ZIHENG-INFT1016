@@ -1,11 +1,15 @@
-/* Student: Maximus 525921 */
-/* Light theme variables (default) */
+/* Student: Maximus 525921
+   Assignment 3 - Web Page Stylesheet */
+
+/* Default light theme variables */
 :root {
     --bg-color: #ffffff;
     --text-color: #222222;
     --btn-bg: #3498db;
     --btn-text: #ffffff;
     --link-color: #2980b9;
+    --nav-bg: #f0f0f0;
+    --border-color: #dddddd;
 }
 
 /* Dark theme class */
@@ -15,30 +19,85 @@
     --btn-bg: #2980b9;
     --btn-text: #ffffff;
     --link-color: #5dade2;
+    --nav-bg: #2a2a2a;
+    --border-color: #444444;
 }
 
+/* Page base styles */
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: Arial, sans-serif;
-    text-align: center;
-    margin-top: 50px;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
 }
 
+/* Navigation bar */
+nav {
+    background-color: var(--nav-bg);
+    padding: 14px 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+nav a,
+nav button {
+    color: var(--link-color);
+    text-decoration: none;
+    margin-right: 18px;
+    font-size: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+}
+
+nav a:hover,
+nav button:hover {
+    text-decoration: underline;
+}
+
+/* Main content area */
+main {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Buttons */
 button {
-    background: var(--btn-bg);
+    background-color: var(--btn-bg);
     color: var(--btn-text);
-    padding: 8px 16px;
+    padding: 9px 18px;
     border: none;
     border-radius: 6px;
-    margin: 5px;
+    margin: 6px;
     cursor: pointer;
+    font-size: 15px;
 }
 
+button:hover {
+    opacity: 0.9;
+}
+
+/* Links */
 a {
     color: var(--link-color);
 }
 
+/* Animal image */
 img {
-    max-width: 300px;
+    max-width: 350px;
+    width: 100%;
+    border-radius: 8px;
+    margin: 15px 0;
+    border: 1px solid var(--border-color);
+}
+
+/* Greeting text - prominent position */
+#greeting {
+    font-size: 24px;
+    margin: 20px 0;
 }
