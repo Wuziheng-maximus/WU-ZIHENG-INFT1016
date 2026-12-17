@@ -1,5 +1,5 @@
 /* Student: Maximus 525921 */
-/* Light theme in :root as required */
+/* Light theme variables (default) */
 :root {
     --bg-color: #ffffff;
     --text-color: #222222;
@@ -8,7 +8,7 @@
     --link-color: #2980b9;
 }
 
-/* Dark theme class as required */
+/* Dark theme class */
 .darktheme {
     --bg-color: #1a1a1a;
     --text-color: #eeeeee;
