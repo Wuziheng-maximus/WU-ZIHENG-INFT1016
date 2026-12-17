@@ -1,89 +1,196 @@
 // Student: Maximus 525921
-// Assignment 3 - Web Page JavaScript
+// Assignment 3 - JavaScript Functions
 
-// Run all initialisation when the page finishes loading
+// ==============================
+// Run on page load
+// ==============================
 window.onload = function () {
     loadTheme();
-    loadUserName();
+    loadUsername();
+    showDateTime();
+    loadTodoList();
 };
 
-// =============================================
-// Theme toggle function with localStorage
-// =============================================
+// ==============================
+// Theme toggle with localStorage
+// Uses data-theme attribute on <html>
+// ==============================
 
 /**
  * Toggle between light and dark theme
- * Save the user's choice to localStorage
+ * Save choice to localStorage
  */
 function toggleTheme() {
-    // add or remove the darktheme class on the body
-    document.body.classList.toggle("darktheme");
+    const html = document.documentElement;
+    let currentTheme = html.getAttribute("data-theme");
 
-    // check current state and save to localStorage
-    let isDarkMode = document.body.classList.contains("darktheme");
-    localStorage.setItem("theme", isDarkMode ? "dark" : "light");
+    if (currentTheme === "dark") {
+        html.setAttribute("data-theme", "light");
+        localStorage.setItem("theme", "light");
+    } else {
+        html.setAttribute("data-theme", "dark");
+        localStorage.setItem("theme", "dark");
+    }
 }
 
 /**
  * Load saved theme from localStorage on page load
  */
 function loadTheme() {
-    let savedTheme = localStorage.getItem("theme");
+    const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark") {
-        document.body.classList.add("darktheme");
+        document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+        document.documentElement.setAttribute("data-theme", "light");
     }
 }
 
-// =============================================
-// Username function with localStorage
-// =============================================
+// ==============================
+// Username display and storage
+// ==============================
 
 /**
- * Ask user for name and save it to localStorage
- * New name overrides the previous saved name
+ * Get username from input and update heading
+ * Save to localStorage
  */
-function changeName() {
-    let userName = prompt("Enter your name:");
+function saveUsername() {
+    const input = document.getElementById("usernameInput");
+    const name = input.value.trim();
+    const greeting = document.getElementById("greeting");
 
-    // only save if user enters a valid name
-    if (userName && userName.trim() !== "") {
-        userName = userName.trim();
-        localStorage.setItem("user_name", userName);
-        document.getElementById("greeting").textContent = "Hello, " + userName;
+    if (name) {
+        localStorage.setItem("user_name", name);
+        greeting.textContent = "Hello, " + name + "!";
     }
 }
 
 /**
- * Load saved username from localStorage on page load
- * Show the name in a prominent heading
+ * Load saved username on page load
  */
-function loadUserName() {
-    let savedName = localStorage.getItem("user_name");
-    if (savedName) {
-        document.getElementById("greeting").textContent = "Hello, " + savedName;
+function loadUsername() {
+    const greeting = document.getElementById("greeting");
+    const savedName = localStorage.getItem("user_name");
+
+    if (greeting && savedName) {
+        greeting.textContent = "Hello, " + savedName + "!";
     }
 }
 
-// =============================================
+// ==============================
 // Animal image switcher
-// =============================================
+// Updates image, caption text and source link
+// ==============================
+
+function showKangaroo() {
+    document.getElementById("animalImg").src = "assets/kangaroo.jpg";
+    document.getElementById("animalImg").alt = "Kangaroo";
+    document.getElementById("animalText").textContent = "This is a kangaroo, native to Australia.";
+    document.getElementById("animalSource").href = "https://www.pexels.com/photo/kangaroos-in-captivity-5840754/";
+    document.getElementById("animalSource").textContent = "Kangaroo - Photo by Kaboompics";
+}
+
+function showKoala() {
+    document.getElementById("animalImg").src = "assets/koala.jpg";
+    document.getElementById("animalImg").alt = "Koala";
+    document.getElementById("animalText").textContent = "This is a koala, an iconic Australian marsupial.";
+    document.getElementById("animalSource").href = "https://www.pexels.com/photo/koala-on-tree-branch-34230/";
+    document.getElementById("animalSource").textContent = "Koala - Photo from Pexels";
+}
+
+// ==============================
+// Current date and time
+// ==============================
+
+function showDateTime() {
+    const dateElement = document.getElementById("datetime");
+    if (!dateElement) return;
+
+    const now = new Date();
+    dateElement.textContent = "Current date and time: " + now.toLocaleString();
+}
+
+// ==============================
+// Todo List with password protection
+// ==============================
+const CORRECT_PASSWORD = "student123";
 
 /**
- * Show kangaroo image and update caption text
- * Uses the img element and p element in HTML
+ * Check password and show todo section if correct
  */
-function showKangaroo() {
-    document.getElementById("animalImg").src = "assets/images.jpg";
-    document.getElementById("animalImg").alt = "Kangaroo";
-    document.getElementById("animalText").textContent = "This is a kangaroo";
+function checkPassword() {
+    const input = document.getElementById("passwordInput");
+    const todoSection = document.getElementById("todoSection");
+
+    if (input.value === CORRECT_PASSWORD) {
+        todoSection.style.display = "block";
+        alert("Password correct. Welcome!");
+        loadTodoList();
+    } else {
+        alert("Wrong password. Please try again.");
+    }
 }
 
 /**
- * Show koala image and update caption text
- * Uses the img element and p element in HTML
+ * Add a new item to the todo list
  */
-function showKoala() {
-    document.getElementById("animalImg").src = "assets/Koala_climbing_tree.jpg";
-    document.getElementById("animalImg").alt = "Koala";
-    document.getElementById("animalText").textContent = "This is a koala";
+function addTodo() {
+    const input = document.getElementById("todoInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    const list = document.getElementById("todoList");
+    const li = document.createElement("li");
+    li.textContent = text;
+
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "Delete";
+    delBtn.className = "delete-btn";
+    delBtn.onclick = function () {
+        li.remove();
+    };
+
+    li.appendChild(delBtn);
+    list.appendChild(li);
+    input.value = "";
+}
+
+/**
+ * Save todo list to localStorage
+ */
+function saveTodoList() {
+    const items = [];
+    document.querySelectorAll("#todoList li").forEach(function (li) {
+        items.push(li.firstChild.textContent.trim());
+    });
+    localStorage.setItem("todo_list", JSON.stringify(items));
+    alert("List saved!");
+}
+
+/**
+ * Load todo list from localStorage
+ */
+function loadTodoList() {
+    const list = document.getElementById("todoList");
+    if (!list) return;
+
+    const saved = localStorage.getItem("todo_list");
+    if (!saved) return;
+
+    const items = JSON.parse(saved);
+    list.innerHTML = "";
+
+    items.forEach(function (text) {
+        const li = document.createElement("li");
+        li.textContent = text;
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.className = "delete-btn";
+        delBtn.onclick = function () {
+            li.remove();
+        };
+
+        li.appendChild(delBtn);
+        list.appendChild(li);
+    });
 }
