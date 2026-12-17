@@ -1,32 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Assignment 3</title>
+    <title>Home - Eynesbury College IT</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation menu: works on all pages -->
     <nav>
         <a href="index.html">Home</a>
         <a href="secondpage.html">Australian Animals</a>
+        <a href="thirdpage.html">Study Goals</a>
         <button onclick="toggleTheme()">Toggle Theme</button>
     </nav>
 
     <main>
-        <h1>Welcome</h1>
+        <h1>Eynesbury College – Information Technology</h1>
 
         <h2 id="greeting">Hello, ...</h2>
 
-        <button onclick="changeName()">Change Name</button>
+        <div class="content-box">
+            <p>Enter your name below and press Save. Your name will be saved and kept when you refresh the page.</p>
+            <input type="text" id="usernameInput" placeholder="Your name">
+            <button onclick="saveUsername()">Save Name</button>
+        </div>
 
-        <p>
-            Enter your name using the button above.
-            Your name and theme preference will be saved
-            and kept when you refresh or go to another page.
-        </p>
+        <h2>About This Semester</h2>
+        <p>This semester we study Information Technology Fundamentals. We learn HTML for page structure, CSS for styling and layout, and JavaScript for interactive features and data storage.</p>
+        <p>Topics include web page structure, CSS variables for themes, localStorage for data persistence, DOM manipulation and event handling.</p>
     </main>
+
+    <footer id="datetime"></footer>
 
     <script src="script.js"></script>
 </body>
