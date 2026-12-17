@@ -1,0 +1,45 @@
+/* Student: Maximus 525921 */
+/* Light theme in :root as required */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --btn-bg: #3498db;
+    --btn-text: #ffffff;
+    --link-color: #2980b9;
+}
+
+/* Dark theme class as required */
+.darktheme {
+    --bg-color: #1a1a1a;
+    --text-color: #eeeeee;
+    --btn-bg: #2980b9;
+    --btn-text: #ffffff;
+    --link-color: #5dade2;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+}
+
+button {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+a {
+    color: var(--link-color);
+}
+
+img {
+    max-width: 300px;
+}
+
