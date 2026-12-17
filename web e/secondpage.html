@@ -3,19 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Australian Animals - Maximus 525921</title>
+    <title>Eynesbury College - Australian Animals</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Australian Animals</h1>
-    <img id="animalImg" src="assets/images.jpg" alt="animal">
-    <p id="animalText">This is a kangaroo</p>
+    <!-- Page header and navigation bar -->
+    <header class="header-bar">
+        <h1>Eynesbury College – Information Technology</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="secondpage.html" class="active">Australian Animals</a>
+            <button id="themeBtn">Dark mode</button>
+        </nav>
+    </header>
 
-    <button onclick="showKangaroo()">Kangaroo</button>
-    <button onclick="showKoala()">Koala</button>
-    <button onclick="toggleTheme()">Toggle Dark/Light Theme</button>
-    <br><br>
-    <a href="index.html">Back to home</a>
+    <main class="container">
+        <div class="heading-line">
+            <h2>Australian Animals</h2>
+        </div>
+        <img id="animalImg" src="assets/kangaroo.jpg" alt="Kangaroo">
+        <p id="animalText">This is a kangaroo</p>
+        <button id="kangarooBtn">Kangaroo</button>
+        <button id="koalaBtn">Koala</button>
+    </main>
 
     <script src="script.js"></script>
 </body>
