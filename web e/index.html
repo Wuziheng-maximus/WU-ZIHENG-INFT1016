@@ -3,37 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eynesbury College - Home</title>
+    <title>Home - Assignment 3</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Page header and navigation bar -->
-    <header class="header-bar">
-        <h1>Eynesbury College – Information Technology</h1>
-        <nav>
-            <a href="index.html" class="active">Home</a>
-            <a href="secondpage.html">Australian Animals</a>
-            <button id="themeBtn">Dark mode</button>
-        </nav>
-    </header>
+    <!-- Navigation menu: works on all pages -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="secondpage.html">Australian Animals</a>
+        <button onclick="toggleTheme()">Toggle Theme</button>
+    </nav>
 
-    <main class="container">
-        <div class="heading-line">
-            <h2>Welcome</h2>
-        </div>
+    <main>
+        <h1>Welcome</h1>
 
-        <div class="content-box">
-            <p>Type your name and press the button.<br>
-            The heading greets you by name, and your name and theme are kept when you change page.</p>
-            <input type="text" id="nameInput" placeholder="Your name">
-            <button id="sayHelloBtn">Say hello</button>
-            <h3 id="greeting">Hello, ...</h3>
-        </div>
+        <h2 id="greeting">Hello, ...</h2>
 
-        <div class="heading-line">
-            <h2>About this site</h2>
-        </div>
-        <p>This website was built for Assignment 3 in Information Technology Fundamentals at Eynesbury College. It shows how HTML, CSS and JavaScript work together.</p>
+        <button onclick="changeName()">Change Name</button>
+
+        <p>
+            Enter your name using the button above.
+            Your name and theme preference will be saved
+            and kept when you refresh or go to another page.
+        </p>
     </main>
 
     <script src="script.js"></script>
