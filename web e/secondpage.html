@@ -1,31 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Australian Animals - Assignment 3</title>
+    <title>Australian Animals</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation menu: same on all pages -->
     <nav>
         <a href="index.html">Home</a>
         <a href="secondpage.html">Australian Animals</a>
+        <a href="thirdpage.html">Study Goals</a>
         <button onclick="toggleTheme()">Toggle Theme</button>
     </nav>
 
     <main>
         <h1>Australian Animals</h1>
 
-        <!-- Image element changed by JavaScript -->
-        <img id="animalImg" src="assets/images.jpg" alt="Kangaroo">
+        <!-- Image element (above paragraph) -->
+        <img id="animalImg" src="assets/kangaroo.jpg" alt="Kangaroo">
 
-        <!-- Caption paragraph changed by JavaScript -->
-        <p id="animalText">This is a kangaroo</p>
+        <!-- Paragraph element (below image) -->
+        <p id="animalText">This is a kangaroo, native to Australia.</p>
+        <a id="animalSource" class="source-link" href="https://www.pexels.com/photo/kangaroos-in-captivity-5840754/" target="_blank">
+            Kangaroo - Photo by Kaboompics
+        </a>
 
-        <button onclick="showKangaroo()">Kangaroo</button>
-        <button onclick="showKoala()">Koala</button>
+        <div style="margin-top: 15px;">
+            <button onclick="showKangaroo()">Kangaroo</button>
+            <button onclick="showKoala()">Koala</button>
+        </div>
     </main>
+
+    <footer id="datetime"></footer>
 
     <script src="script.js"></script>
 </body>
