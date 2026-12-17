@@ -1,5 +1,6 @@
 // Student: Maximus 525921
 // Assignment 3 - JavaScript Functions
+// All comments in this file are written in English.
 
 // ==============================
 // Run on page load
@@ -13,36 +14,31 @@ window.onload = function () {
 
 // ==============================
 // Theme toggle with localStorage
-// Uses data-theme attribute on <html>
+// Uses the data-theme attribute on the <html> element
 // ==============================
 
 /**
- * Toggle between light and dark theme
- * Save choice to localStorage
+ * Toggle between the light and dark theme.
+ * The choice is saved in localStorage.
  */
 function toggleTheme() {
     const html = document.documentElement;
-    let currentTheme = html.getAttribute("data-theme");
+    const currentTheme = html.getAttribute("data-theme");
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
 
-    if (currentTheme === "dark") {
-        html.setAttribute("data-theme", "light");
-        localStorage.setItem("theme", "light");
-    } else {
-        html.setAttribute("data-theme", "dark");
-        localStorage.setItem("theme", "dark");
-    }
+    html.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
 }
 
 /**
- * Load saved theme from localStorage on page load
+ * Load the saved theme from localStorage on page load.
  */
 function loadTheme() {
     const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-        document.documentElement.setAttribute("data-theme", "light");
-    }
+    document.documentElement.setAttribute(
+        "data-theme",
+        savedTheme === "dark" ? "dark" : "light"
+    );
 }
 
 // ==============================
@@ -50,14 +46,15 @@ function loadTheme() {
 // ==============================
 
 /**
- * Get username from input and update heading
- * Save to localStorage
+ * Read the username from the input, update the greeting heading,
+ * and save the name in localStorage.
  */
 function saveUsername() {
     const input = document.getElementById("usernameInput");
-    const name = input.value.trim();
     const greeting = document.getElementById("greeting");
+    if (!input || !greeting) return;
 
+    const name = input.value.trim();
     if (name) {
         localStorage.setItem("user_name", name);
         greeting.textContent = "Hello, " + name + "!";
@@ -65,7 +62,7 @@ function saveUsername() {
 }
 
 /**
- * Load saved username on page load
+ * Load the saved username on page load, if one exists.
  */
 function loadUsername() {
     const greeting = document.getElementById("greeting");
@@ -78,30 +75,53 @@ function loadUsername() {
 
 // ==============================
 // Animal image switcher
-// Matches local file names in assets folder
-// Updates image, caption text and source link
+// Updates the image, caption text and photo source link
 // ==============================
 
-function showKangaroo() {
-    document.getElementById("animalImg").src = "assets/images.jpg";
-    document.getElementById("animalImg").alt = "Kangaroo";
-    document.getElementById("animalText").textContent = "This is a kangaroo, native to Australia.";
-    document.getElementById("animalSource").href = "https://www.pexels.com/photo/kangaroos-in-captivity-5840754/";
-    document.getElementById("animalSource").textContent = "Kangaroo - Photo by Kaboompics";
+/**
+ * Shared helper: update the animal image, alt text,
+ * caption and source link in one place.
+ */
+function showAnimal(imageSrc, altText, caption, sourceUrl, sourceText) {
+    const img = document.getElementById("animalImg");
+    const text = document.getElementById("animalText");
+    const source = document.getElementById("animalSource");
+    if (!img || !text || !source) return;
+
+    img.src = imageSrc;
+    img.alt = altText;
+    text.textContent = caption;
+    source.href = sourceUrl;
+    source.textContent = sourceText;
 }
 
+/** Show the kangaroo image and information. */
+function showKangaroo() {
+    showAnimal(
+        "assets/images.jpg",
+        "Kangaroo in Australia",
+        "This is a kangaroo, a marsupial native to Australia.",
+        "https://www.pexels.com/photo/kangaroos-in-captivity-5840754/",
+        "Kangaroo - Photo by Kaboompics"
+    );
+}
+
+/** Show the koala image and information. */
 function showKoala() {
-    document.getElementById("animalImg").src = "assets/Koala_climbing_tree.jpg";
-    document.getElementById("animalImg").alt = "Koala";
-    document.getElementById("animalText").textContent = "This is a koala, an iconic Australian marsupial.";
-    document.getElementById("animalSource").href = "https://www.pexels.com/photo/koala-on-tree-branch-34230/";
-    document.getElementById("animalSource").textContent = "Koala - Photo from Pexels";
+    showAnimal(
+        "assets/Koala_climbing_tree.jpg",
+        "Koala climbing a tree",
+        "This is a koala, an iconic Australian marsupial.",
+        "https://www.pexels.com/photo/koala-on-tree-branch-34230/",
+        "Koala - Photo from Pexels"
+    );
 }
 
 // ==============================
 // Current date and time
 // ==============================
 
+/** Show the current date and time in the page footer. */
 function showDateTime() {
     const dateElement = document.getElementById("datetime");
     if (!dateElement) return;
@@ -111,16 +131,19 @@ function showDateTime() {
 }
 
 // ==============================
-// Todo List with password protection
+// Todo list with password protection
+// Note: this password check is for demonstration only.
+// Real password protection must be done on a server.
 // ==============================
 const CORRECT_PASSWORD = "student123";
 
 /**
- * Check password and show todo section if correct
+ * Check the password and show the todo section if it is correct.
  */
 function checkPassword() {
     const input = document.getElementById("passwordInput");
     const todoSection = document.getElementById("todoSection");
+    if (!input || !todoSection) return;
 
     if (input.value === CORRECT_PASSWORD) {
         todoSection.style.display = "block";
@@ -132,14 +155,10 @@ function checkPassword() {
 }
 
 /**
- * Add a new item to the todo list
+ * Create one todo list item with a Delete button.
+ * Used by both addTodo() and loadTodoList().
  */
-function addTodo() {
-    const input = document.getElementById("todoInput");
-    const text = input.value.trim();
-    if (!text) return;
-
-    const list = document.getElementById("todoList");
+function createTodoItem(text) {
     const li = document.createElement("li");
     li.textContent = text;
 
@@ -151,13 +170,23 @@ function addTodo() {
     };
 
     li.appendChild(delBtn);
-    list.appendChild(li);
+    return li;
+}
+
+/** Add a new item to the todo list. */
+function addTodo() {
+    const input = document.getElementById("todoInput");
+    const list = document.getElementById("todoList");
+    if (!input || !list) return;
+
+    const text = input.value.trim();
+    if (!text) return;
+
+    list.appendChild(createTodoItem(text));
     input.value = "";
 }
 
-/**
- * Save todo list to localStorage
- */
+/** Save the todo list to localStorage as JSON. */
 function saveTodoList() {
     const items = [];
     document.querySelectorAll("#todoList li").forEach(function (li) {
@@ -167,9 +196,7 @@ function saveTodoList() {
     alert("List saved!");
 }
 
-/**
- * Load todo list from localStorage
- */
+/** Load the todo list from localStorage, if one was saved. */
 function loadTodoList() {
     const list = document.getElementById("todoList");
     if (!list) return;
@@ -181,17 +208,7 @@ function loadTodoList() {
     list.innerHTML = "";
 
     items.forEach(function (text) {
-        const li = document.createElement("li");
-        li.textContent = text;
-
-        const delBtn = document.createElement("button");
-        delBtn.textContent = "Delete";
-        delBtn.className = "delete-btn";
-        delBtn.onclick = function () {
-            li.remove();
-        };
-
-        li.appendChild(delBtn);
-        list.appendChild(li);
+        list.appendChild(createTodoItem(text));
     });
 }
+
