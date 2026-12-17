@@ -78,11 +78,12 @@ function loadUsername() {
 
 // ==============================
 // Animal image switcher
+// Matches local file names in assets folder
 // Updates image, caption text and source link
 // ==============================
 
 function showKangaroo() {
-    document.getElementById("animalImg").src = "assets/kangaroo.jpg";
+    document.getElementById("animalImg").src = "assets/images.jpg";
     document.getElementById("animalImg").alt = "Kangaroo";
     document.getElementById("animalText").textContent = "This is a kangaroo, native to Australia.";
     document.getElementById("animalSource").href = "https://www.pexels.com/photo/kangaroos-in-captivity-5840754/";
@@ -90,7 +91,7 @@ function showKangaroo() {
 }
 
 function showKoala() {
-    document.getElementById("animalImg").src = "assets/koala.jpg";
+    document.getElementById("animalImg").src = "assets/Koala_climbing_tree.jpg";
     document.getElementById("animalImg").alt = "Koala";
     document.getElementById("animalText").textContent = "This is a koala, an iconic Australian marsupial.";
     document.getElementById("animalSource").href = "https://www.pexels.com/photo/koala-on-tree-branch-34230/";
