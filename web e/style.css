@@ -1,55 +1,59 @@
 /* Student: Maximus 525921
-   Assignment 3 - Web Page Stylesheet */
+   Assignment 3 - Stylesheet */
 
-/* Default light theme variables */
+/* Light theme palette (default)
+   5 required colour variables */
 :root {
-    --bg-color: #ffffff;
-    --text-color: #222222;
-    --btn-bg: #3498db;
-    --btn-text: #ffffff;
-    --link-color: #2980b9;
-    --nav-bg: #f0f0f0;
-    --border-color: #dddddd;
+    --primary-color: #2c5aa0;
+    --secondary-color: #c9a959;
+    --background-color: #ffffff;
+    --font-color: #222222;
+    --heading-color: #1a3b69;
 }
 
-/* Dark theme class */
-.darktheme {
-    --bg-color: #1a1a1a;
-    --text-color: #eeeeee;
-    --btn-bg: #2980b9;
-    --btn-text: #ffffff;
-    --link-color: #5dade2;
-    --nav-bg: #2a2a2a;
-    --border-color: #444444;
+/* Dark theme palette
+   Same variable names, different values */
+[data-theme="dark"] {
+    --primary-color: #5dade2;
+    --secondary-color: #d4b86a;
+    --background-color: #121212;
+    --font-color: #e0e0e0;
+    --heading-color: #8ab4f8;
 }
 
-/* Page base styles */
+/* Base page styles */
 body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    background-color: var(--background-color);
+    color: var(--font-color);
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+    line-height: 1.6;
     transition: background-color 0.3s, color 0.3s;
+}
+
+/* Headings use heading colour variable */
+h1, h2, h3 {
+    color: var(--heading-color);
 }
 
 /* Navigation bar */
 nav {
-    background-color: var(--nav-bg);
+    background-color: var(--primary-color);
     padding: 14px 30px;
-    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    gap: 20px;
+    align-items: center;
 }
 
 nav a,
 nav button {
-    color: var(--link-color);
+    color: white;
     text-decoration: none;
-    margin-right: 18px;
-    font-size: 16px;
     background: none;
     border: none;
+    font-size: 16px;
     cursor: pointer;
-    padding: 0;
     font-family: inherit;
 }
 
@@ -58,46 +62,89 @@ nav button:hover {
     text-decoration: underline;
 }
 
-/* Main content area */
+/* Main content container */
 main {
-    max-width: 700px;
-    margin: 40px auto;
+    max-width: 800px;
+    margin: 30px auto;
     padding: 0 20px;
-    text-align: center;
+}
+
+/* Card / box styling */
+.content-box {
+    border: 2px solid var(--secondary-color);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
 }
 
 /* Buttons */
 button {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    padding: 9px 18px;
+    background-color: var(--primary-color);
+    color: white;
     border: none;
+    padding: 10px 20px;
     border-radius: 6px;
-    margin: 6px;
     cursor: pointer;
     font-size: 15px;
+    margin: 4px;
 }
 
 button:hover {
     opacity: 0.9;
 }
 
-/* Links */
-a {
-    color: var(--link-color);
+/* Text input */
+input[type="text"],
+input[type="password"] {
+    padding: 10px;
+    width: 280px;
+    font-size: 15px;
+    border: 2px solid var(--primary-color);
+    border-radius: 6px;
+    margin: 8px 0;
+    background-color: var(--background-color);
+    color: var(--font-color);
 }
 
 /* Animal image */
-img {
-    max-width: 350px;
+#animalImg {
+    max-width: 400px;
     width: 100%;
     border-radius: 8px;
+    display: block;
     margin: 15px 0;
-    border: 1px solid var(--border-color);
 }
 
-/* Greeting text - prominent position */
-#greeting {
-    font-size: 24px;
-    margin: 20px 0;
+/* Source link */
+.source-link {
+    font-size: 14px;
+    color: var(--primary-color);
+}
+
+/* Todo list */
+#todoList {
+    list-style: none;
+    padding: 0;
+}
+
+#todoList li {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--secondary-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delete-btn {
+    background-color: #c0392b;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* Footer date time */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: var(--secondary-color);
 }
