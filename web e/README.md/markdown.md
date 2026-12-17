@@ -47,7 +47,7 @@ All three pages use the same `style.css` and the same `script.js`. You can go to
 - You need a password to open this page.
 - You can add things to the list and delete them.
 - Click **Save** and the list is saved. Click **Load** to get it back.
-- The password is only for this school work. It is not real safe.
+- The password（student123） is only for this school work. It is not real safe.
 
 ## Files
 
