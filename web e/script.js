@@ -23,9 +23,10 @@ function loadTheme() {
 // Save and load username with localStorage
 function changeName() {
     let name = prompt("Enter your name:");
-    if (name) {
-        localStorage.setItem("user_name", name);
-        document.getElementById("greeting").innerText = "Hello, " + name;
+    // only save if user enters something (not empty)
+    if (name && name.trim() !== "") {
+        localStorage.setItem("user_name", name.trim());
+        document.getElementById("greeting").innerText = "Hello, " + name.trim();
     }
 }
 
@@ -39,10 +40,11 @@ function loadUserName() {
 // Animal buttons — matched with your actual file names
 function showKangaroo() {
     document.getElementById("animalImg").src = "assets/images.jpg";
+    document.getElementById("animalImg").alt = "Kangaroo";
     document.getElementById("animalText").innerText = "This is a kangaroo";
 }
 
 function showKoala() {
     document.getElementById("animalImg").src = "assets/Koala_climbing_tree.jpg";
+    document.getElementById("animalImg").alt = "Koala";
     document.getElementById("animalText").innerText = "This is a koala";
-}
