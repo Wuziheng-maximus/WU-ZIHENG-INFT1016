@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Goals - Todo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="secondpage.html">Australian Animals</a>
+        <a href="thirdpage.html">Study Goals</a>
+        <button onclick="toggleTheme()">Toggle Theme</button>
+    </nav>
+
+    <main>
+        <h1>My Study Goals</h1>
+        <p>This page is password protected. Enter the password to view and edit your study goal list.</p>
+
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <button onclick="checkPassword()">Unlock</button>
+
+        <div id="todoSection" style="display: none; margin-top: 25px;">
+            <h2>Todo List</h2>
+            <input type="text" id="todoInput" placeholder="Add a new study goal">
+            <button onclick="addTodo()">Add</button>
+            <button onclick="saveTodoList()">Save</button>
+            <button onclick="loadTodoList()">Load</button>
+
+            <ul id="todoList"></ul>
+        </div>
+    </main>
+
+    <footer id="datetime"></footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
