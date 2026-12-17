@@ -10,13 +10,13 @@
   --black: #111111;
 }
 
-/* 浅色模式 */
+/* Light theme colours */
 [data-theme="light"] {
   --bg: var(--white);
   --text: var(--black);
   --heading: var(--black);
-  --nav-bg: #fef9e7;
-  --nav-text: #1b5e20;
+  --nav-bg: #001a3a;
+  --nav-text: #ffffff;
   --nav-btn-bg: var(--yellow);
   --nav-btn-hover: #e0b83e;
   --nav-btn-text: var(--black);
@@ -24,12 +24,12 @@
   --border: var(--yellow);
 }
 
-/* 深色模式 */
+/* Dark theme colours */
 [data-theme="dark"] {
   --bg: var(--black);
   --text: var(--white);
   --heading: var(--white);
-  --nav-bg: #14261a;
+  --nav-bg: #000d1f;
   --nav-text: var(--white);
   --nav-btn-bg: var(--yellow);
   --nav-btn-hover: #e0b83e;
@@ -45,8 +45,9 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+  font-size: 17px;
   margin: 0;
   padding: 0;
   transition: background 0.3s ease, color 0.3s ease;
@@ -54,10 +55,19 @@ body {
 
 h1 {
   color: var(--heading);
+  font-family: Georgia, "Times New Roman", serif;
   font-size: 2.8rem;
+  letter-spacing: -0.5px;
   margin-bottom: 12px;
 }
 
+h2,
+h3 {
+  letter-spacing: 0.2px;
+}
+
+/* Navigation bar: flex layout, links on the left */
+/* Navigation bar */
 nav {
   background-color: var(--nav-bg);
   border-bottom: 3px solid var(--yellow);
@@ -76,7 +86,9 @@ nav a {
 }
 
 /* Toggle Theme button: pushed to the right side of the nav bar */
-nav button {
+nav /* Normal buttons, for example Save Name, Kangaroo and Koala */
+/* Normal buttons: black with white text */
+button {
   margin-left: auto;
   background-color: var(--nav-btn-bg);
   color: var(--nav-btn-text);
@@ -91,7 +103,7 @@ nav button {
 }
 
 nav a:hover {
-  color: var(--green);
+  color: var(--yellow);
   text-decoration: underline;
 }
 
@@ -100,6 +112,8 @@ nav button:hover {
   color: var(--nav-btn-text);
 }
 
+/* Main content: centred column with a maximum width */
+/* Main content area */
 main {
   max-width: 850px;
   margin: 40px auto;
@@ -131,6 +145,7 @@ button:hover {
   background-color: #333333;
 }
 
+/* Delete button in the todo list */
 .delete-btn {
   background: #b71c1c;
   padding: 6px 14px;
@@ -159,6 +174,8 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Animal image on the second page */
+/* Animal image on the gallery page */
 #animalImg {
   max-width: 450px;
   width: 100%;
@@ -168,6 +185,8 @@ a:hover {
   border: 2px solid var(--border);
 }
 
+/* To-do list on the study goals page */
+/* Todo list on the study goals page */
 #todoList {
   list-style: none;
   padding: 0;
@@ -182,6 +201,8 @@ a:hover {
   align-items: center;
 }
 
+/* Footer with the date and time */
+/* Page footer with date and time */
 footer {
   text-align: center;
   padding: 30px;
@@ -189,3 +210,77 @@ footer {
   font-size: 15px;
   margin-top: 50px;
 }
+
+/* Table: what I have learned */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border: 1px solid var(--border);
+}
+
+th {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+}
+
+/* Current page link in the navigation bar */
+nav a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* Topic list spacing */
+article ul {
+  line-height: 1.8;
+  padding-left: 24px;
+}
+
+/* Label next to the name input */
+label {
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+/* Animal page: image caption and buttons */
+figure {
+  margin: 24px 0;
+  text-align: center;
+}
+
+figcaption {
+  margin-top: 12px;
+}
+
+.animal-buttons {
+  margin-top: 18px;
+  text-align: center;
+}
+
+/* Study goals page: todo section is hidden until unlocked */
+.todo-section {
+  display: none;
+  margin-top: 25px;
+}
+
+
+/* College name in the navigation bar */
+.brand {
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+.brand-divider {
+  font-weight: normal;
+  margin: 0 6px;
+}
+
