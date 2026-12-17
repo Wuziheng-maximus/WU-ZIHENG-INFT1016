@@ -36,13 +36,13 @@ function loadUserName() {
     }
 }
 
-// Animal buttons
+// Animal buttons — matched with your actual file names
 function showKangaroo() {
-    document.getElementById("animalImg").src = "assets/kangaroo.jpg";
+    document.getElementById("animalImg").src = "assets/images.jpg";
     document.getElementById("animalText").innerText = "This is a kangaroo";
 }
 
 function showKoala() {
-    document.getElementById("animalImg").src = "assets/koala.jpg";
+    document.getElementById("animalImg").src = "assets/Koala_climbing_tree.jpg";
     document.getElementById("animalText").innerText = "This is a koala";
 }
