@@ -1,39 +1,53 @@
 <!DOCTYPE html>
+<!-- Student: Maximus 525921 - INFT 1016 Assignment 3 -->
 <html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Goals - Todo List</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Goals - Todo List</title>
+  <!-- All pages use the same CSS and JavaScript files -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Header: navigation links and theme button -->
+  <header>
     <nav>
-        <a href="index.html">Home</a>
-        <a href="secondpage.html">Australian Animals</a>
-        <a href="thirdpage.html">Study Goals</a>
-        <button onclick="toggleTheme()">Toggle Theme</button>
+      <span class="brand">Eynesbury College <span class="brand-divider">|</span> Adelaide University</span>
+      <a href="index.html">Home</a>
+      <a href="secondpage.html">Australian Animals</a>
+      <a href="thirdpage.html" class="active">Study Goals</a>
+      <button onclick="toggleTheme()">Toggle Theme</button>
     </nav>
+  </header>
 
-    <main>
-        <h1>My Study Goals</h1>
-        <p>This page is password protected. Enter the password to view and edit your study goal list.</p>
+  <main>
+    <h1>My Study Goals</h1>
+    <p>This page is password protected. Enter the password to view and edit your study goal list.</p>
 
-        <input type="password" id="passwordInput" placeholder="Enter password">
-        <button onclick="checkPassword()">Unlock</button>
+    <!-- Password section: JavaScript checks the password -->
+    <section class="content-box">
+      <label for="passwordInput">Password:</label>
+      <input type="password" id="passwordInput" placeholder="Enter password">
+      <button onclick="checkPassword()">Unlock</button>
+    </section>
 
-        <div id="todoSection" style="display: none; margin-top: 25px;">
-            <h2>Todo List</h2>
-            <input type="text" id="todoInput" placeholder="Add a new study goal">
-            <button onclick="addTodo()">Add</button>
-            <button onclick="saveTodoList()">Save</button>
-            <button onclick="loadTodoList()">Load</button>
+    <!-- Todo section: hidden until the password is correct -->
+    <section id="todoSection" class="todo-section">
+      <h2>Todo List</h2>
+      <p>Add study goals below. Press Save to keep the list in localStorage, so it is still here when you refresh the page.</p>
+      <label for="todoInput">New goal:</label>
+      <input type="text" id="todoInput" placeholder="Add a new study goal">
+      <button onclick="addTodo()">Add</button>
+      <button onclick="saveTodoList()">Save</button>
+      <button onclick="loadTodoList()">Load</button>
 
-            <ul id="todoList"></ul>
-        </div>
-    </main>
+      <!-- JavaScript adds list items here -->
+      <ul id="todoList"></ul>
+    </section>
+  </main>
 
-    <footer id="datetime"></footer>
-
-    <script src="script.js"></script>
+  <!-- Footer: JavaScript shows the current date and time here -->
+  <footer id="datetime"></footer>
+  <script src="script.js"></script>
 </body>
 </html>
